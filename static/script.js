@@ -5,7 +5,13 @@ const post = (url, body) => fetch(url, { method: "POST", headers: { "Content-Typ
 
 // ---------- Theme toggle ----------
 const root = document.documentElement;
-const paintTheme = () => $("themeBtn").textContent = root.dataset.theme === "dark" ? "🌙" : "☀️";
+const paintTheme = () => {
+  const button = $("themeBtn");
+  const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+  button.textContent = nextTheme === "dark" ? "🌙" : "☀️";
+  button.title = `Switch to ${nextTheme} theme`;
+  button.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
+};
 $("themeBtn").onclick = () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   localStorage.setItem("theme", root.dataset.theme);
