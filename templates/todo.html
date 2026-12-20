@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="title">To-Do <span>Notion Workspace</span></h1>
+<div class="banner todo-clock-bar">
+  <span>📅 <b id="liveClock">Loading date &amp; time...</b></span>
+  <span class="clock-actions">
+    <button id="notifBtn" class="mini" type="button">🔔 Enable Notifications</button>
+    <button id="testAlarmBtn" class="mini" type="button">🔊 Test Alarm</button>
+  </span>
+</div>
+
+<div id="alarmBanner" class="alarm-banner" style="display:none">
+  <div class="alarm-info">
+    <span class="alarm-ring">⏰</span>
+    <div>
+      <strong id="alarmTitle">Task Reminder</strong>
+      <div id="alarmSub" class="small muted"></div>
+    </div>
+  </div>
+  <div class="alarm-actions">
+    <button id="alarmCompleteBtn" class="btn" type="button">✅ Complete</button>
+    <button id="alarmSnoozeBtn" class="btn ghost" type="button">💤 Snooze 5m</button>
+    <button id="alarmDismissBtn" class="btn ghost" type="button">Dismiss</button>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <div class="todo-form">
+      <div class="controls">
+        <input id="task" type="text" placeholder="Add a Notion-style task..." style="flex:1;min-width:180px;width:auto">
+        <button id="addBtn" class="btn" type="button">➕ Add</button>
+      </div>
+      <div class="controls schedule-row">
+        <label class="field-lbl">📆 Date <input id="taskDate" type="date"></label>
+        <label class="field-lbl">⏰ Time <input id="taskTime" type="time"></label>
+        <label class="alarm-chk"><input id="taskAlarm" type="checkbox" checked> 🔔 Alarm</label>
+      </div>
+    </div>
+
+    <div class="todo-head">
+      <h3>Tasks (<span id="count">0</span>)</h3>
+      <div class="filter-tabs" role="tablist">
+        <button class="tab active" data-filter="all" type="button">All <span id="cAll">0</span></button>
+        <button class="tab" data-filter="active" type="button">Active <span id="cActive">0</span></button>
+        <button class="tab" data-filter="done" type="button">Completed <span id="cDone">0</span></button>
+      </div>
+    </div>
+
+    <ul id="todoList"></ul>
+
+    <div class="controls" style="justify-content:space-between;margin-top:12px">
+      <button id="clearBtn" class="btn ghost" type="button">🔄 Reset</button>
+      <span class="small muted">Completed tasks stay crossed out until you Reset.</span>
+    </div>
+    <p id="msg" class="explain" style="margin-top:12px;display:none"></p>
+  </div>
+
+  <div class="panel">
+    <h3>🐍 Python memory</h3>
+    <pre class="code pre" id="mem">todos = []</pre>
+    <h3>Last operation</h3>
+    <pre class="code pre" id="act"># nothing yet</pre>
+  </div>
+</div>
+{% endblock %}

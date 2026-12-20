@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="title">Slicing <span>Visualizer</span></h1>
+<div class="panel controls">
+  <label>List (comma separated) <input id="items" type="text" value="A,B,C,D,E,F,G,H" style="width:280px"></label>
+</div>
+<div class="panel">
+  <div class="row" id="sliceRow"></div>
+  <p class="center muted small">Numbers above each box are positive indexes, numbers below are negative indexes. Badges show the order picked.</p>
+</div>
+<div class="panel sliders">
+  <div class="srow"><span>start</span><input type="range" id="sStart" min="-8" max="8" value="0"><b id="vStart">omitted</b><button class="mini" data-omit="start">omit</button></div>
+  <div class="srow"><span>stop</span><input type="range" id="sStop" min="-8" max="8" value="0"><b id="vStop">omitted</b><button class="mini" data-omit="stop">omit</button></div>
+  <div class="srow"><span>step</span><input type="range" id="sStep" min="-8" max="8" value="0"><b id="vStep">omitted</b><button class="mini" data-omit="step">omit</button></div>
+  <div class="presets">
+    <span class="muted small">Presets:</span>
+    <button class="mini" data-p=":3">[:3]</button>
+    <button class="mini" data-p="2:">[2:]</button>
+    <button class="mini" data-p="::2">[::2]</button>
+    <button class="mini" data-p="::-1">[::-1]</button>
+    <button class="mini" data-p="1:-1">[1:-1]</button>
+    <button class="mini" data-p="-3:">[-3:]</button>
+    <button class="mini" data-p="::">[:] copy</button>
+  </div>
+</div>
+<div class="grid2">
+  <div class="panel">
+    <h3>🍰 Result</h3>
+    <pre class="code pre" id="res">[]</pre>
+    <p id="explain" class="explain"></p>
+  </div>
+  <div class="panel"><h3>🐍 Python</h3><pre class="code pre" id="code"></pre></div>
+</div>
+{% endblock %}

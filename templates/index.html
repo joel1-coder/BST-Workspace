@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Welcome to <span class="grad">BST Workspace</span></h1>
+  <p>Basics, Slicing, and To-Do — all in one Python list workspace.</p>
+</section>
+<div class="cards">
+  <a class="card panel" href="/basics"><div class="ic">🧱</div><h2>List Basics</h2><p>append, insert, remove, pop, sort and reverse, animated.</p></a>
+  <a class="card panel" href="/slicing"><div class="ic">🔪</div><h2>Slicing</h2><p>Drag start, stop and step and watch the slice light up.</p></a>
+  <a class="card panel" href="/todo"><div class="ic">✅</div><h2>To-Do List</h2><p>Add, remove and view tasks stored in memory.</p></a>
+</div>
+{% endblock %}

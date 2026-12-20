@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="title">List <span>Playground</span></h1>
+<div class="panel">
+  <div class="row" id="boxes"></div>
+  <p class="center">len(fruits) = <b id="len">0</b></p>
+</div>
+<div class="panel">
+  <div class="controls">
+    <input id="val" type="text" placeholder="value e.g. kiwi">
+    <input id="idx" type="number" placeholder="index (insert/pop)">
+    <button class="btn" data-op="append">append</button>
+    <button class="btn" data-op="insert">insert</button>
+    <button class="btn" data-op="remove">remove</button>
+    <button class="btn" data-op="pop">pop</button>
+    <button class="btn" data-op="sort">sort</button>
+    <button class="btn" data-op="reverse">reverse</button>
+    <button class="btn ghost" data-op="reset">reset</button>
+  </div>
+  <p class="muted small">Index is used by insert and pop. Leave it empty for pop to remove the last item.</p>
+</div>
+<div class="grid2">
+  <div class="panel"><h3>💡 What happened</h3><p id="explain" class="explain">Pick an operation above to see it happen.</p></div>
+  <div class="panel"><h3>🐍 Python</h3><pre class="code pre" id="code">fruits = ["apple", "banana", "cherry", "mango", "grape"]</pre></div>
+</div>
+{% endblock %}
